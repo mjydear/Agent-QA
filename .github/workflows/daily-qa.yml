@@ -34,10 +34,10 @@ jobs:
         id: changes
         shell: bash
         run: |
-          if git diff --quiet -- tests/generated; then
-            echo "changed=false" >> "$GITHUB_OUTPUT"
-          else
+          if git status --porcelain -- tests/generated | grep -q .; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
           fi
       - name: Commit verified challenge
         if: steps.changes.outputs.changed == 'true'
