@@ -1,0 +1,17 @@
+[
+  {
+    "id": "timeout-lower-bound",
+    "import": "from agent_qa_mcp.security import clamp_timeout",
+    "assertion": "assert clamp_timeout(0) == 1"
+  },
+  {
+    "id": "timeout-upper-bound",
+    "import": "from agent_qa_mcp.security import clamp_timeout",
+    "assertion": "assert clamp_timeout(999) == 300"
+  },
+  {
+    "id": "utf8-output-preserved",
+    "import": "from agent_qa_mcp.security import truncate_output",
+    "assertion": "assert truncate_output('agent', 20) == ('agent', False)"
+  }
+]
